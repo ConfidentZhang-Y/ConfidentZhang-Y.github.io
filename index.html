@@ -59,6 +59,7 @@ footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid 
 @media(max-width:480px){nav{gap:6px;font-size:13px}nav a.active::before{width:5px;height:5px;margin-right:4px}.theme{width:32px;height:32px}.profile-identity{padding:25px}.timeline-body h2{font-size:21px}}
 
 </style>
+  <link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <div class="wrap">
@@ -69,6 +70,7 @@ footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid 
   <main id="main"></main>
   <footer><span><span class="foot-brand">留白</span> · 自信的张</span><div class="footer-links" aria-label="友情链接"><span>友情链接</span><a href="https://github.com/ConfidentZhang-Y" target="_blank" rel="noopener">GitHub</a><a href="https://gitee.com/confidentzhang-in-oneself" target="_blank" rel="noopener">Gitee</a></div><span>© 2026 留白</span></footer>
 </div>
+<script src="motion.js"></script>
 <script>
   const posts = [
     {id:'slow', title:'在日常里，慢一点', date:'2026.12.15', tag:'日常', description:'有些时刻不需要被安排，只需要被好好经过。', body:[['','周末的早晨，窗外下起了雨。我没有急着打开手机，先煮了一壶茶，坐在窗边，看着雨滴慢慢落下。'],['给自己留一些空白','生活总有许多需要完成的事情。但偶尔放慢脚步，去注意一餐饭的香气、街边的树、以及家里安静的片刻，也是一种重要的事。'],['','后来我想，所谓慢下来，或许只是愿意把眼前的生活看得更清楚一点。']]},
@@ -98,7 +100,7 @@ footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid 
     const entries=milestones.map(item=>`<article class="timeline-entry"><time datetime="${item.date}">${item.label}</time><div class="timeline-track" aria-hidden="true"><span class="timeline-dot"></span></div><div class="timeline-body"><h2>${item.title}</h2><p>${item.description}</p><a class="text-link" href="${item.link}" ${item.link.startsWith('https://')?'target="_blank" rel="noopener"':''}>${item.action}</a></div></article>`).join('');
     main.innerHTML=`<section class="page"><p class="eyebrow">TIMELINE / DIGITAL JOURNEY</p><h1>数字时间轴</h1><p class="page-intro">以时间为线，记录我的创作、项目和每一次新的尝试。</p><div class="timeline" aria-label="项目发展时间轴">${entries}</div></section>`;
   }
-  function route() { const path=location.hash.slice(1)||'home'; document.title='留白 / MARGIN.'; if(path==='archive')archive(); else if(path==='works')works(); else if(path==='about')about(); else if(path==='timeline')timeline(); else if(path.startsWith('post/'))article(path.split('/')[1]); else home(); const current=path.startsWith('post/')?'archive':path; document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('active',a.dataset.nav===current); if(a.dataset.nav===current)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');}); window.scrollTo(0,0); }
+  function route() { const path=location.hash.slice(1)||'home'; document.title='留白 / MARGIN.'; if(path==='archive')archive(); else if(path==='works')works(); else if(path==='about')about(); else if(path==='timeline')timeline(); else if(path.startsWith('post/'))article(path.split('/')[1]); else home(); const current=path.startsWith('post/')?'archive':path; document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('active',a.dataset.nav===current); if(a.dataset.nav===current)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');}); window.scrollTo(0,0); marginMotion.mount(main); }
   const theme=document.querySelector('.theme');
   function applyTheme(light) { document.body.classList.toggle('light',light); theme.textContent=light?'◑':'◐'; theme.setAttribute('aria-label',light?'切换深色模式':'切换浅色模式'); }
   let savedTheme; try { savedTheme=localStorage.getItem('margin-theme'); } catch {} applyTheme(savedTheme==='light');

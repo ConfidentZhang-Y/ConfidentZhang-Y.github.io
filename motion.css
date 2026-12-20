@@ -1,0 +1,83 @@
+.hero-art .fluid-canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+
+.hero-art.has-fluid {
+  inset: 0;
+  animation: none;
+  transform: none;
+  will-change: auto;
+}
+
+.hero-art.has-fluid .fluid-canvas { opacity: 1; }
+
+@keyframes word-enter {
+  from { opacity: 0; transform: translateY(26%) skewY(3deg); }
+  to { opacity: 1; transform: translateY(0) skewY(0); }
+}
+
+@keyframes soft-enter {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes emblem-drift {
+  0%, 100% { transform: translateY(0) rotate(-15deg); }
+  50% { transform: translateY(-12px) rotate(10deg); }
+}
+
+.hero h1 span {
+  animation: word-enter .85s cubic-bezier(.2,.7,.15,1) both;
+  transform-origin: bottom left;
+}
+.hero h1 span:nth-child(2) { animation-delay: .12s; }
+.hero h1 span:nth-child(3) { animation-delay: .24s; }
+.hero-top { animation: soft-enter .7s .08s both; }
+.hero-bottom { animation: soft-enter .8s .35s both; }
+.hero-aside { animation: emblem-drift 7s ease-in-out infinite; }
+.page { animation: soft-enter .5s cubic-bezier(.2,.7,.15,1) both; }
+
+.hero-cta, .work-download, .work-play, .theme, .profile-social a {
+  transition: transform .22s cubic-bezier(.2,.7,.15,1), background-color .22s, color .22s, border-color .22s, box-shadow .22s;
+}
+.hero-cta::after { transition: transform .25s ease; }
+.hero-cta:hover::after { transform: rotate(90deg); }
+.hero-cta:hover, .work-download:hover, .work-play:hover, .profile-social a:hover { transform: translateY(-3px); }
+.hero-cta:active, .work-download:active, .work-play:active { transform: translateY(0) scale(.98); }
+.theme:hover { transform: rotate(15deg); }
+.post { transition: background .25s ease, padding .3s cubic-bezier(.2,.7,.15,1), color .25s ease; }
+.post:hover h3 { color: var(--accent); }
+.post h3 { transition: color .25s ease; }
+.project-card, .work-feature, .profile-extra article, .timeline-body {
+  transition: transform .3s cubic-bezier(.2,.7,.15,1), border-color .25s ease, box-shadow .25s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover, .work-feature:hover, .profile-extra article:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  .timeline-body:hover { transform: translateX(5px); border-color: var(--accent); }
+}
+
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(22px);
+}
+.reveal-entered {
+  animation: soft-enter .65s cubic-bezier(.2,.7,.15,1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending, .reveal-entered { opacity: 1; transform: none; animation: none; }
+  .hero-aside { transform: rotate(-15deg); }
+  .hero-cta:hover, .work-download:hover, .work-play:hover, .profile-social a:hover,
+  .project-card:hover, .work-feature:hover, .profile-extra article:hover, .timeline-body:hover { transform: none; }
+}
