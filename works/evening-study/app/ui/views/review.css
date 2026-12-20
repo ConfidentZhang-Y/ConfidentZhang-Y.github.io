@@ -1,0 +1,39 @@
+/* ==========================================================================
+ * src/ui/views/review.css —— ③ 执行与复盘 的专属样式
+ * 归属：Dev-C
+ * 全局基座（token/按钮/表格/卡片）在 src/styles.css，这里只写本页新增结构。
+ * ========================================================================== */
+
+/* 执行记录按日期分组的小标题行（v2 新增） */
+table tbody tr.grp td {
+  background: #FBF8F1;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  padding: 7px 10px;
+}
+table tbody tr.grp:first-child td {
+  border-top: 0;
+}
+
+/* 状态按钮在窄屏下的触达面积 */
+.seg button {
+  min-height: 30px;
+}
+
+/* 实际用时输入框：数字用等宽，聚焦时给明确描边 */
+.w-min {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.w-min:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+/* 复盘文字：保留换行并可选中复制 */
+.review {
+  white-space: pre-wrap;
+  line-height: 1.75;
+}

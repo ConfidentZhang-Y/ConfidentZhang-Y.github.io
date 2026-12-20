@@ -1,0 +1,99 @@
+/* ==========================================================================
+ * src/ui/mobile.css —— 移动端适配（≤720px）
+ *
+ * 归属：手机版优化专用文件。桌面样式（styles.css）不要动，避免并行冲突。
+ * 约束：只写 @media (max-width:720px) 内的规则；不改 HTML 结构；不引外部资源。
+ * 验证：headless Edge 390×844 截图，五个页签都要能横向滚动、不出现整体横向溢出。
+ * 判定：documentElement.scrollWidth 必须 = 390（表格/页签条/状态条的内部横滑不算）。
+ * ========================================================================== */
+
+@media (max-width:720px){
+  body{-webkit-text-size-adjust:100%}
+  .wrap{padding:14px 12px 40px}
+
+  /* 兜底：styles.css 的旧移动端规则曾把页签设成 display:none、把 [hidden] 面板
+     设成 display:block，这里明确改回来，保证"点页签只显示一个面板" */
+  .tabs{display:flex}
+  .panel[hidden]{display:none !important}
+
+  /* 关键：网格/弹性子项默认 min-width:auto，会被 520px 宽的表格撑开整列，
+     导致整页横向溢出（任务页 558px 的根因）。统一允许收缩到容器宽度。 */
+  .split > *, .home-grid > *, .stack > *, .card, .card-b, main > .panel > *{min-width:0}
+
+  /* 状态条：一行横滑，不再挤压换行 */
+  .topbar{gap:10px}
+  .chips{gap:8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;max-width:100%}
+  .chip{min-width:76px;padding:6px 10px;flex:none}
+  .chip .v{font-size:15px}
+
+  /* 页签：五个标签在 390px 内整排放下，选中项始终可见；更窄的屏兜底横滑 */
+  h1{font-size:20px;letter-spacing:-.01em}
+  .tabs{
+    flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    margin:12px 0 12px;padding-bottom:1px;
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  }
+  .tab{
+    flex:none;white-space:nowrap;padding:10px 8px 12px;font-size:13px;letter-spacing:-.01em;
+    min-height:44px;                     /* 可点区域 ≥40px */
+    scroll-snap-align:center;scroll-margin-inline:12px;
+  }
+  /* 去掉装饰性序号后，五个页签在 390px 内能整排放下 → 选中项永远可见；
+     更窄的屏（<360px）仍由上面的 overflow-x:auto 兜底横滑 */
+  .tab .n{display:none}
+
+  .card-h{padding:10px 12px;gap:8px}
+  .card-h h2{font-size:14px}
+  .card-b{padding:10px 12px}
+
+  /* 表格：只在自己的容器内横滑，绝不撑开页面。
+     .table-wrap 是滚动容器（styles.css 已给 overflow-x:auto）；
+     外层 .card-b 不再重复设 overflow，避免双层滚动条。 */
+  .table-wrap{max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  .card-b{overflow-x:visible}
+  .card-b:has(> table){overflow-x:auto}   /* 万一有表格没包 wrap，退化为卡片内横滑 */
+  table{font-size:13px;min-width:520px}
+  th{padding:7px 8px}
+  td{padding:8px 8px;white-space:nowrap}   /* 单元格文字不折成两行 */
+
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:10px 12px}
+  .kpi .v{font-size:22px}
+
+  /* 首页：文字区与数字区各占整行，摘要不换行到屏幕外 */
+  .home-hero .card-b{padding:14px}
+  .home-hero .card-b > .row{flex-wrap:wrap;gap:12px}
+  .home-hero .card-b > .row > div{flex:1 1 100%;min-width:0}
+  .home-hero .card-b .muted{overflow-wrap:anywhere}
+  .home-hero h2{font-size:19px}
+  .home-stats{width:100%;gap:8px}
+  .home-stat{flex:1 1 0;min-width:0}
+  .home-grid{gap:14px}
+
+  .form-grid{grid-template-columns:1fr}
+  .plan{gap:8px;padding:6px 8px}
+  .plan .t{width:88px;font-size:12px}
+  .review{font-size:13px;overflow-wrap:anywhere}
+  pre.mono-block{max-width:100%}
+  .toolbar{gap:8px}
+  .toolbar .btn{flex:1 1 auto}
+
+  /* 触控目标：按钮、输入框、分段控件一律 ≥40px 高 */
+  .btn{min-height:40px}
+  .btn.sm{min-height:40px;padding:8px 10px}
+  input,select,textarea{min-height:40px}
+  input[type="checkbox"]{min-height:0}
+  /* 用 body 提升权重：ui/views/review.css 在本文件之后加载，
+     它的 .seg button{min-height:30px} 否则会覆盖掉 40px */
+  body .seg button{min-height:40px;padding:8px 10px}
+  body .seg{min-height:40px}
+
+  /* 弹窗：不超出屏幕，内容过长时弹窗内部滚动 */
+  .modal-backdrop{padding:12px}
+  .modal{width:min(420px,94vw);max-height:88vh;overflow:auto;padding:16px}
+  .modal-actions{flex-wrap:wrap}
+  .modal-actions .btn{flex:1 1 auto}
+
+  /* 长串（URL、JSON 预览、键盘输入的回显）不撑破容器 */
+  .note .body,.card-b,.card-h{overflow-wrap:anywhere}
+}

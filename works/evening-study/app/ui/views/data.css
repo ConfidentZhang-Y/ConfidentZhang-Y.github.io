@@ -1,0 +1,39 @@
+/* ==========================================================================
+ * src/ui/views/data.css —— ④ 数据 的专属样式
+ * 归属：Dev-C
+ * 全局基座在 src/styles.css，这里只写导入对比表等本页新增结构。
+ * ========================================================================== */
+
+/* 导入前后的统计对照表（v2 新增） */
+.kv th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink-3);
+  font-size: 12px;
+  letter-spacing: .02em;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.kv th.num,
+.kv td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.kv tr td:last-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* 拖拽区可用键盘聚焦（v2：加了 tabindex） */
+.dropzone:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* 粘贴导入的文本域给等宽字体，方便核对表头 */
+#paste-area {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+}

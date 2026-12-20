@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>我的晚自习 · 时间规划与执行复盘</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="ui/mobile.css" />
+<!-- 各模块自己的样式（Dev-C 的 ③④ 各自一份，不写进 styles.css） -->
+<link rel="stylesheet" href="ui/views/review.css" />
+<link rel="stylesheet" href="ui/views/data.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="title">
+      <div class="eyebrow">我的晚自习</div>
+      <h1>时间规划与执行复盘</h1>
+    </div>
+    <div class="chips" id="statusbar" aria-label="今日概览"></div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="功能页签">
+    <button class="tab" type="button" role="tab" data-tab="home" id="tab-btn-home"
+            aria-controls="panel-home" aria-selected="true" tabindex="0"><span class="n">⌂</span>首页</button>
+    <button class="tab" type="button" role="tab" data-tab="tasks" id="tab-btn-tasks"
+            aria-controls="panel-tasks" aria-selected="false" tabindex="-1"><span class="n">①</span>任务与时段</button>
+    <button class="tab" type="button" role="tab" data-tab="schedule" id="tab-btn-schedule"
+            aria-controls="panel-schedule" aria-selected="false" tabindex="-1"><span class="n">②</span>自动排程</button>
+    <button class="tab" type="button" role="tab" data-tab="review" id="tab-btn-review"
+            aria-controls="panel-review" aria-selected="false" tabindex="-1"><span class="n">③</span>执行与复盘</button>
+    <button class="tab" type="button" role="tab" data-tab="data" id="tab-btn-data"
+            aria-controls="panel-data" aria-selected="false" tabindex="-1"><span class="n">④</span>数据</button>
+  </nav>
+
+  <div class="note warn" id="core-banner" hidden></div>
+
+  <main id="main">
+    <section class="panel on" id="panel-home" role="tabpanel" aria-labelledby="tab-btn-home" data-panel="home"></section>
+    <section class="panel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-btn-tasks" data-panel="tasks" hidden></section>
+    <section class="panel" id="panel-schedule" role="tabpanel" aria-labelledby="tab-btn-schedule" data-panel="schedule" hidden></section>
+    <section class="panel" id="panel-review" role="tabpanel" aria-labelledby="tab-btn-review" data-panel="review" hidden></section>
+    <section class="panel" id="panel-data" role="tabpanel" aria-labelledby="tab-btn-data" data-panel="data" hidden></section>
+  </main>
+
+</div>
+
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-body">
+    <h2 class="modal-title" id="modal-title"></h2>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn" type="button" id="modal-cancel">取消</button>
+      <button class="btn primary" type="button" id="modal-ok">确定</button>
+    </div>
+  </div>
+</div>
+
+<noscript><p class="note warn">本页面需要启用 JavaScript 才能使用。</p></noscript>
+
+<!-- 逻辑层（Lead 维护） -->
+<script src="core/util.js"></script>
+<script src="core/time.js"></script>
+<script src="core/storage.js"></script>
+<script src="core/validate.js"></script>
+<script src="core/scheduler.js"></script>
+<script src="core/stats.js"></script>
+<script src="core/io.js"></script>
+<script src="core/execution.js"></script>
+<script src="core/seed.js"></script>
+<!-- 界面层：dom → api → app → 各视图（视图之间互不依赖，缺文件只影响该页签） -->
+<script src="ui/dom.js"></script>
+<script src="ui/api.js"></script>
+<script src="ui/charts.js"></script>
+<script src="ui/app.js"></script>
+<script src="ui/views/home.js"></script>
+<script src="ui/views/tasks.js"></script>
+<script src="ui/views/schedule.js"></script>
+<!-- Dev-C 的模块：文件未就绪时页签显示「该模块开发中」，不影响其它页签 -->
+<script src="ui/views/review.js"></script>
+<script src="ui/views/data.js"></script>
+</body>
+</html>
